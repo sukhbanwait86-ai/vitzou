@@ -1,6 +1,7 @@
 /* CXLLAB LDN — Vitzou Pitch Build. Proprietary. © 2026 CXLLAB LDN. */
 import type { Metadata } from "next";
 import { GateForm } from "@/components/gate/GateForm";
+import { DevBypass } from "@/components/gate/DevBypass";
 import styles from "@/components/gate/gate.module.css";
 
 export const metadata: Metadata = {
@@ -41,6 +42,7 @@ export default async function GatePage({
 
         <GateForm prefillName={name} prefillCompany={company} />
       </div>
+      <DevBypass />
     </main>
   );
 }

@@ -90,3 +90,29 @@ export async function signAgreement(
 
   return { ok: true, reference };
 }
+
+export type BypassResult = { ok: true } | { ok: false; error: string };
+
+/**
+ * Developer bypass — sets the gate cookie without signing, behind a password.
+ * For CXLLAB internal use only (walkthroughs, dev). Never advertised to clients.
+ */
+export async function devBypass(
+  _prev: BypassResult | null,
+  formData: FormData,
+): Promise<BypassResult> {
+  const password = String(formData.get("password") || "");
+  const expected = process.env.DEV_BYPASS_PASSWORD || "passwordforadmin";
+  if (password !== expected) {
+    return { ok: false, error: "Incorrect developer password." };
+  }
+  const cookieStore = await cookies();
+  cookieStore.set(AGREE_COOKIE, "DEV-BYPASS", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: 60 * 60 * 24 * 7,
+  });
+  return { ok: true };
+}

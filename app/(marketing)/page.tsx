@@ -3,11 +3,21 @@ import Link from "next/link";
 import Image from "next/image";
 import { Reveal } from "@/components/marketing/Reveal";
 import { Liposome } from "@/components/marketing/Liposome";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { organizationSchema, websiteSchema, productSchema } from "@/lib/seo";
+import { PRODUCTS } from "@/lib/products";
 import styles from "@/components/marketing/marketing.module.css";
 
 export default function HomePage() {
   return (
     <>
+      <JsonLd
+        data={[
+          organizationSchema(),
+          websiteSchema(),
+          ...PRODUCTS.map((p) => productSchema(p)),
+        ]}
+      />
       {/* ---------- Hero ---------- */}
       <section className={styles.hero}>
         <div className={`container ${styles.heroInner}`}>

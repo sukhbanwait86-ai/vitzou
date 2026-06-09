@@ -180,3 +180,26 @@
   font-size: var(--small);
   color: var(--ink-soft);
 }
+
+/* ---- Developer bypass ---- */
+.devWrap { position: fixed; right: var(--space-5); bottom: var(--space-5); z-index: 200; }
+.devDots {
+  width: 36px; height: 36px; border-radius: 50%;
+  color: var(--ink-soft); font-size: 1.25rem; line-height: 1;
+  letter-spacing: 0.05em; opacity: 0.45;
+  transition: opacity var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.devDots:hover { opacity: 1; color: var(--ink); }
+.devPopover {
+  position: absolute; right: 0; bottom: 46px;
+  width: 260px; padding: var(--space-5);
+  background: var(--paper); border: 1px solid var(--line); border-radius: 2px;
+  box-shadow: 0 8px 40px rgba(26,24,21,0.12);
+}
+.devTitle { font-size: var(--xs); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: var(--space-3); }
+.devForm { display: flex; gap: var(--space-2); }
+.devInput { flex: 1; border: none; border-bottom: 1px solid var(--line); background: transparent; padding: var(--space-2) 0; outline: none; }
+.devInput:focus { border-bottom-color: var(--honey); }
+.devGo { font-size: var(--small); font-weight: 500; color: var(--algae); padding: 0 var(--space-2); }
+.devGo:hover { color: var(--ink); }
+.devError { margin-top: var(--space-3); font-size: var(--xs); color: var(--error); }

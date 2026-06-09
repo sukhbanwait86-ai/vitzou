@@ -1,6 +1,8 @@
 /* CXLLAB LDN — Vitzou Pitch Build. Proprietary. © 2026 CXLLAB LDN. */
 import { Header } from "@/components/marketing/Header";
 import { Footer } from "@/components/marketing/Footer";
+import { CartDrawer } from "@/components/commerce/CartDrawer";
+import Concierge from "@/components/concierge/Concierge";
 
 export default function MarketingLayout({
   children,
@@ -15,6 +17,8 @@ export default function MarketingLayout({
       <Header />
       <main id="main">{children}</main>
       <Footer />
+      <CartDrawer />
+      <Concierge />
     </>
   );
 }

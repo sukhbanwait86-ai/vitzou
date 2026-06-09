@@ -24,15 +24,15 @@ export default function HomePage() {
           <div className={styles.heroCopy}>
             <span className="eyebrow">The sunshine vitamin, reconsidered</span>
             <h1 className={`${styles.heroH1} display-xl`}>
-              Vitamin D3 + K2 that actually absorbs.
+              D3 + K2 that <span className="hot">actually</span> absorbs
             </h1>
             <p className={`${styles.heroSub} body-l`}>
               A vegan, liposomal oral spray. 2000&nbsp;IU vitamin D3 and 75µg K2
               (MK-7) per daily dose. No tablets. No fillers. Made in the UK.
             </p>
             <div className={styles.heroCtas}>
-              <Link href="/shop" className="btn btn--primary">
-                Shop Vitzou
+              <Link href="/shop" className="btn btn--accent">
+                Shop now
               </Link>
               <a href="#mechanism" className="btn btn--secondary">
                 How it works
@@ -58,6 +58,25 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ---------- Kinetic marquee ticker ---------- */}
+      <div className={styles.ticker} aria-hidden="true">
+        <div className="marquee">
+          <div className="marquee__track">
+            {Array.from({ length: 2 }).map((_, n) => (
+              <span key={n} className="marquee-item">
+                <span>2000 IU D3</span><span className="marquee-dot">✦</span>
+                <span>75µg K2 MK-7</span><span className="marquee-dot">✦</span>
+                <span>Vegan</span><span className="marquee-dot">✦</span>
+                <span>Liposomal</span><span className="marquee-dot">✦</span>
+                <span>Made in the UK</span><span className="marquee-dot">✦</span>
+                <span>No tablets</span><span className="marquee-dot">✦</span>
+                <span>Two sprays a day</span><span className="marquee-dot">✦</span>
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
 
       {/* ---------- 01 The mechanism ---------- */}
       <section id="mechanism" className="section section--deep">

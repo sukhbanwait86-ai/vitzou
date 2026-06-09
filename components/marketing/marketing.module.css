@@ -20,11 +20,13 @@
 }
 .logo {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 1.5rem;
-  letter-spacing: -0.02em;
+  font-weight: 400;
+  font-size: 1.75rem;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
 }
-.nav { display: none; gap: var(--space-6); font-size: var(--small); }
+.logo::after { content: "."; color: var(--honey); }
+.nav { display: none; gap: var(--space-6); font-size: var(--small); font-family: var(--font-heading); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
 .headerActions { display: flex; align-items: center; gap: var(--space-5); font-size: var(--small); }
 .account { display: none; }
 .cartLink { display: none; }
@@ -51,17 +53,27 @@
   padding: var(--space-5) 24px var(--space-7);
   border-bottom: 1px solid var(--line);
   font-size: var(--body-l);
-  font-family: var(--font-display);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
 }
 
 /* ============ Hero ============ */
-.hero { padding-block: var(--space-8) var(--space-9); overflow: hidden; }
-@media (min-width: 768px) { .hero { padding-block: var(--space-9) var(--space-11); } }
-.heroInner { display: grid; gap: var(--space-8); align-items: center; }
+.hero { padding-block: var(--space-7) var(--space-8); overflow: hidden; }
+@media (min-width: 768px) { .hero { padding-block: var(--space-8) var(--space-9); } }
+.heroInner { display: grid; gap: var(--space-7); align-items: center; }
 @media (min-width: 900px) {
-  .heroInner { grid-template-columns: 1.1fr 0.9fr; gap: var(--space-7); }
+  .heroInner { grid-template-columns: 1.05fr 0.95fr; gap: var(--space-7); }
 }
-.heroH1 { margin-top: var(--space-5); max-width: 14ch; }
+.heroH1 { margin-top: var(--space-4); max-width: 11ch; }
+
+/* ============ Kinetic ticker ============ */
+.ticker {
+  background: var(--honey);
+  color: var(--ink);
+  padding-block: var(--space-4);
+  border-block: 3px solid var(--ink);
+}
 .heroSub { margin-top: var(--space-6); max-width: 46ch; }
 .heroCtas { margin-top: var(--space-7); display: flex; flex-wrap: wrap; gap: var(--space-4); }
 .heroDefn {
@@ -109,11 +121,11 @@
   inset: 0;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 32% 28%, rgba(255,255,255,0.9) 0%, rgba(244,224,181,0.5) 22%, rgba(200,136,31,0.10) 55%, rgba(54,74,54,0.06) 100%);
+    radial-gradient(circle at 32% 28%, rgba(255,255,255,0.95) 0%, rgba(255,231,210,0.7) 20%, rgba(245,130,32,0.35) 55%, rgba(245,130,32,0.12) 100%);
   box-shadow:
-    inset 0 0 60px rgba(255,255,255,0.55),
-    inset -20px -24px 60px rgba(142,95,18,0.12);
-  border: 1px solid rgba(255,255,255,0.5);
+    inset 0 0 60px rgba(255,255,255,0.6),
+    inset -22px -26px 70px rgba(210,102,12,0.28);
+  border: 1px solid rgba(255,255,255,0.6);
 }
 .liposomePayload {
   position: absolute;
@@ -127,7 +139,7 @@
   position: absolute;
   inset: -18%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(244,224,181,0.45) 0%, transparent 62%);
+  background: radial-gradient(circle, rgba(245,130,32,0.4) 0%, transparent 62%);
   z-index: 0;
   filter: blur(8px);
 }
@@ -151,11 +163,13 @@
 .mechCopy p + p { margin-top: var(--space-5); }
 .pullQuote {
   margin-top: var(--space-7);
-  font-family: var(--font-display);
-  font-style: italic;
+  padding-left: var(--space-5);
+  border-left: 4px solid var(--honey);
+  font-family: var(--font-heading);
+  font-weight: 700;
   font-size: var(--display-m);
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
   color: var(--ink);
 }
 .pullQuote sup { font-size: 0.5em; color: var(--honey-deep); }
@@ -165,7 +179,7 @@
 .featGrid { margin-top: var(--space-8); display: grid; gap: var(--space-7); }
 @media (min-width: 768px) { .featGrid { grid-template-columns: repeat(3, 1fr); } }
 .feat { padding-top: var(--space-5); border-top: 1px solid var(--line); }
-.featNum { color: var(--honey-deep); font-size: var(--small); }
+.featNum { color: var(--honey); font-family: var(--font-display); font-size: 1.5rem; }
 .feat h3 { margin-top: var(--space-3); margin-bottom: var(--space-3); }
 .feat p { color: var(--ink-muted); }
 
@@ -183,20 +197,26 @@
 .freeFrom {
   margin-top: var(--space-7);
   font-family: var(--font-display);
+  text-transform: uppercase;
   font-size: var(--display-m);
-  letter-spacing: -0.02em;
-  line-height: 1.25;
-  max-width: 18ch;
+  letter-spacing: -0.005em;
+  line-height: 0.98;
+  max-width: 16ch;
 }
 
 /* Testimonials */
-.testimonials { margin-top: var(--space-8); display: grid; gap: var(--space-7); }
+.testimonials { margin-top: var(--space-8); display: grid; gap: var(--space-5); }
 @media (min-width: 768px) { .testimonials { grid-template-columns: repeat(3, 1fr); } }
+.testimonial {
+  padding: var(--space-6);
+  background: var(--paper-deep);
+  border-radius: 8px;
+}
 .testimonial blockquote {
-  font-family: var(--font-display);
-  font-style: italic;
+  font-family: var(--font-heading);
+  font-weight: 600;
   font-size: var(--body-l);
-  line-height: 1.4;
+  line-height: 1.35;
 }
 .testimonial cite {
   display: block;
@@ -235,7 +255,7 @@
 @media (min-width: 768px) {
   .footerInner { grid-template-columns: 1.4fr 1fr 1fr 1fr 1.2fr; gap: var(--space-6); }
 }
-.footerLogo { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: -0.02em; }
+.footerLogo { font-family: var(--font-display); font-size: 2rem; letter-spacing: 0.01em; text-transform: uppercase; }
 .footerTag { margin-top: var(--space-3); color: color-mix(in srgb, var(--paper) 70%, transparent); font-size: var(--small); max-width: 26ch; }
 .footerCert { margin-top: var(--space-4); font-size: var(--xs); color: var(--honey-glow); }
 .footerCol { display: flex; flex-direction: column; gap: var(--space-3); font-size: var(--small); }

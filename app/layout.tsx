@@ -1,21 +1,30 @@
 /* CXLLAB LDN — Vitzou Pitch Build. Proprietary. © 2026 CXLLAB LDN. */
 import type { Metadata } from "next";
-import { Fraunces, Geist, Geist_Mono } from "next/font/google";
+import { Anton, Archivo, Outfit, Geist_Mono } from "next/font/google";
 import { CartProvider } from "@/lib/cart";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+// Big impact display — condensed, heavy, athletic (Nike/JD energy).
+const anton = Anton({
+  variable: "--font-anton",
   subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
+  weight: ["400"],
   display: "swap",
 });
 
-const geist = Geist({
-  variable: "--font-geist",
+// Bold grotesque — subheads, UI, buttons, eyebrows.
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600", "700", "800", "900"],
+  display: "swap",
+});
+
+// Body — Vitzou's own typeface, keeps us on-brand.
+const outfit = Outfit({
+  variable: "--font-outfit",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -44,7 +53,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${geist.variable} ${geistMono.variable}`}
+      className={`${anton.variable} ${archivo.variable} ${outfit.variable} ${geistMono.variable}`}
     >
       <body>
         <CartProvider>{children}</CartProvider>

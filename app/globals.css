@@ -1,38 +1,44 @@
 /* ============================================================================
    CXLLAB LDN — Vitzou Pitch Build
    Proprietary. © 2026 CXLLAB LDN. All rights reserved.
-   Design system per 02-DESIGN-SYSTEM.md — luxe minimal with dopamine stickiness.
+   BRAND DESIGN SYSTEM — Vitzou's real palette (electric orange + white + black),
+   amped bold. High-contrast, kinetic, street/sport energy. Variable names are
+   kept stable so the whole app re-skins from these tokens.
    ========================================================================== */
 
 :root {
-  /* Base — warm off-whites */
-  --paper:        #F6F2EA;
-  --paper-deep:   #EEE7DA;
+  /* Base — clean, bright, high-contrast */
+  --paper:        #FFFFFF;   /* primary background — clean white */
+  --paper-deep:   #F4F3F1;   /* secondary background, section separation */
+  --paper-dark:   #14141E;   /* bold dark sections */
 
-  /* Ink — never pure black, always warm */
-  --ink:          #1A1815;
-  --ink-muted:    #4A463E;
-  --ink-soft:     #807A6F;
+  /* Ink — Vitzou's near-black */
+  --ink:          #14141E;
+  --ink-muted:    #3C3950;
+  --ink-soft:     #6E6B7E;
 
-  /* Accent — the dopamine (D3 sun note) */
-  --honey:        #C8881F;
-  --honey-deep:   #8E5F12;
-  --honey-glow:   #F4E0B5;
+  /* Accent — THE Vitzou electric orange (the dopamine) */
+  --honey:        #F58220;   /* primary brand accent — vivid orange */
+  --honey-deep:   #D2660C;   /* hover / emphasis */
+  --honey-glow:   #FFE7D2;   /* tints, accent-region backgrounds */
+  --orange:       #F58220;   /* explicit alias */
+  --orange-hot:   #FF6900;   /* hotter highlight */
 
-  /* Counter-note — the algae K2 */
-  --algae:        #364A36;
-  --algae-soft:   #6A7A60;
+  /* Action — bold black (JD/Nike-style primary) */
+  --algae:        #14141E;   /* primary action surface (black) */
+  --algae-soft:   #3C3950;
 
   /* System */
-  --line:         #D9D2C4;
-  --error:        #9C3B2E;
+  --line:         #E5E3DF;   /* hairline borders */
+  --line-dark:    rgba(255,255,255,0.16);
+  --error:        #CF2E2E;
 
-  /* Type scale — fluid */
-  --display-xl:  clamp(3.5rem, 8vw + 1rem, 7rem);
-  --display-l:   clamp(2.5rem, 5vw + 1rem, 4.5rem);
-  --display-m:   clamp(1.875rem, 3vw + 1rem, 3rem);
-  --heading:     clamp(1.25rem, 1vw + 1rem, 1.5rem);
-  --body-l:      clamp(1.125rem, 0.5vw + 1rem, 1.25rem);
+  /* Type scale — fluid, BIGGER for impact */
+  --display-xl:  clamp(3.75rem, 11vw + 0.5rem, 9.5rem);   /* hero impact */
+  --display-l:   clamp(2.75rem, 6.5vw + 0.5rem, 6rem);    /* section openers */
+  --display-m:   clamp(2rem, 3.5vw + 1rem, 3.5rem);       /* sub-section */
+  --heading:     clamp(1.25rem, 1vw + 1rem, 1.625rem);    /* H3 / card titles */
+  --body-l:      clamp(1.125rem, 0.5vw + 1rem, 1.3rem);   /* lead paragraph */
   --body:        1rem;
   --small:       0.875rem;
   --xs:          0.75rem;
@@ -40,19 +46,20 @@
   /* Spacing — 4px unit */
   --space-1:  4px;   --space-2: 8px;   --space-3: 12px;  --space-4: 16px;
   --space-5:  24px;  --space-6: 32px;  --space-7: 48px;  --space-8: 64px;
-  --space-9:  96px;  --space-10: 128px; --space-11: 192px; --space-12: 256px;
+  --space-9:  96px;  --space-10: 128px; --space-11: 176px; --space-12: 224px;
 
-  /* Motion */
-  --ease-out:   cubic-bezier(0.22, 1, 0.36, 1);
+  /* Motion — snappier, more athletic */
+  --ease-out:   cubic-bezier(0.16, 1, 0.3, 1);
   --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-fast: 200ms; --dur-med: 600ms; --dur-slow: 900ms;
+  --dur-fast: 160ms; --dur-med: 420ms; --dur-slow: 720ms;
 
   /* Fonts — wired via next/font in layout.tsx */
-  --font-display: var(--font-fraunces), Georgia, serif;
-  --font-body:    var(--font-geist), -apple-system, system-ui, sans-serif;
-  --font-mono:    var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-anton), "Arial Narrow", system-ui, sans-serif; /* huge impact */
+  --font-heading: var(--font-archivo), system-ui, sans-serif;               /* bold grotesque */
+  --font-body:    var(--font-outfit), -apple-system, system-ui, sans-serif; /* Vitzou's own */
+  --font-mono:    var(--font-geist-mono), ui-monospace, monospace;          /* data/prices */
 
-  --maxw: 1280px;
+  --maxw: 1320px;
 }
 
 /* ---- Reset ---- */
@@ -76,21 +83,27 @@ input, textarea, select { font: inherit; color: inherit; }
 ul, ol { list-style: none; }
 
 /* ---- Typography helpers ---- */
-.display-xl { font-family: var(--font-display); font-weight: 400; font-size: var(--display-xl); line-height: 1.02; letter-spacing: -0.04em; }
-.display-l  { font-family: var(--font-display); font-weight: 400; font-size: var(--display-l);  line-height: 1.05; letter-spacing: -0.03em; }
-.display-m  { font-family: var(--font-display); font-weight: 400; font-size: var(--display-m);  line-height: 1.1;  letter-spacing: -0.02em; }
-.heading    { font-family: var(--font-display); font-weight: 500; font-size: var(--heading);    line-height: 1.4;  letter-spacing: -0.01em; }
+/* Big impact display = Anton, uppercase, tight. The "get people moving" type. */
+.display-xl { font-family: var(--font-display); font-weight: 400; font-size: var(--display-xl); line-height: 0.92; letter-spacing: -0.015em; text-transform: uppercase; }
+.display-l  { font-family: var(--font-display); font-weight: 400; font-size: var(--display-l);  line-height: 0.94; letter-spacing: -0.01em;  text-transform: uppercase; }
+.display-m  { font-family: var(--font-heading); font-weight: 800; font-size: var(--display-m);  line-height: 1.0;  letter-spacing: -0.02em; }
+.heading    { font-family: var(--font-heading); font-weight: 700; font-size: var(--heading);    line-height: 1.25; letter-spacing: -0.01em; }
 .body-l     { font-size: var(--body-l); line-height: 1.55; color: var(--ink-muted); }
 .lead       { font-size: var(--body-l); line-height: 1.55; }
 .mono       { font-family: var(--font-mono); font-feature-settings: "lnum","tnum"; }
 
 .eyebrow {
+  font-family: var(--font-heading);
   font-size: var(--xs);
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  font-weight: 500;
-  color: var(--ink-soft);
+  font-weight: 700;
+  color: var(--honey-deep);
 }
+
+/* Orange highlight for inline emphasis words */
+.hot { color: var(--honey); }
+mark, .mark { background: var(--honey); color: var(--ink); padding: 0 0.12em; }
 
 /* ---- Layout ---- */
 .container { max-width: var(--maxw); margin: 0 auto; padding-inline: 24px; }
@@ -100,19 +113,46 @@ ul, ol { list-style: none; }
 .section { padding-block: var(--space-9); }
 @media (min-width: 768px) { .section { padding-block: var(--space-11); } }
 .section--deep { background: var(--paper-deep); }
+.section--dark { background: var(--paper-dark); color: var(--paper); }
+.section--dark .body-l { color: rgba(255,255,255,0.7); }
+.section--dark .eyebrow { color: var(--honey); }
+.section--orange { background: var(--honey); color: var(--ink); }
 
-/* ---- Buttons ---- */
+/* ---- Buttons — bold, athletic, pill, hover-pop ---- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
-  padding: 18px 32px; border-radius: 2px; font-weight: 500; font-size: var(--body);
-  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+  padding: 17px 34px; border-radius: 100px;
+  font-family: var(--font-heading); font-weight: 700; font-size: var(--small);
+  letter-spacing: 0.04em; text-transform: uppercase;
+  transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
   white-space: nowrap; text-align: center;
 }
-.btn--primary   { background: var(--algae); color: var(--paper); }
-.btn--primary:hover { background: var(--ink); }
-.btn--secondary { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+.btn--primary   { background: var(--ink); color: var(--paper); }
+.btn--primary:hover { background: var(--honey); color: var(--ink); }
+.btn--accent    { background: var(--honey); color: var(--ink); }
+.btn--accent:hover { background: var(--ink); color: var(--paper); }
+.btn--secondary { background: transparent; color: var(--ink); border: 2px solid var(--ink); }
 .btn--secondary:hover { background: var(--ink); color: var(--paper); }
-.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn--ghost-light { background: transparent; color: var(--paper); border: 2px solid rgba(255,255,255,0.4); }
+.btn--ghost-light:hover { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+/* ---- Marquee ticker (kinetic, on-trend) ---- */
+.marquee { overflow: hidden; white-space: nowrap; display: flex; user-select: none; }
+.marquee__track {
+  display: inline-flex; align-items: center; flex-shrink: 0;
+  animation: marquee 26s linear infinite;
+}
+.marquee__track > * { padding-inline: var(--space-5); }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+.marquee-item {
+  font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.01em;
+  font-size: clamp(1.5rem, 3vw, 2.75rem); display: inline-flex; align-items: center; gap: var(--space-5);
+}
+.marquee-dot { color: var(--honey); }
 
 /* Underline-grow link */
 .link-underline { position: relative; display: inline-block; }

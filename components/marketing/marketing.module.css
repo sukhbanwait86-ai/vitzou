@@ -1,0 +1,254 @@
+/* CXLLAB LDN — Vitzou Pitch Build. Proprietary. © 2026 CXLLAB LDN. */
+
+/* ============ Header ============ */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--paper) 80%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+}
+.headerScrolled { border-bottom-color: var(--line); }
+.headerInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+.logo {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+.nav { display: none; gap: var(--space-6); font-size: var(--small); }
+.headerActions { display: flex; align-items: center; gap: var(--space-5); font-size: var(--small); }
+.account { display: none; }
+.cartLink { display: none; }
+.menuToggle { font-size: var(--small); letter-spacing: 0.02em; }
+
+@media (min-width: 900px) {
+  .nav { display: flex; }
+  .account, .cartLink { display: inline-block; }
+  .menuToggle { display: none; }
+}
+.cartLink { position: relative; }
+
+.mobileNav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5) 24px var(--space-7);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--body-l);
+  font-family: var(--font-display);
+}
+
+/* ============ Hero ============ */
+.hero { padding-block: var(--space-8) var(--space-9); overflow: hidden; }
+@media (min-width: 768px) { .hero { padding-block: var(--space-9) var(--space-11); } }
+.heroInner { display: grid; gap: var(--space-8); align-items: center; }
+@media (min-width: 900px) {
+  .heroInner { grid-template-columns: 1.1fr 0.9fr; gap: var(--space-7); }
+}
+.heroH1 { margin-top: var(--space-5); max-width: 14ch; }
+.heroSub { margin-top: var(--space-6); max-width: 46ch; }
+.heroCtas { margin-top: var(--space-7); display: flex; flex-wrap: wrap; gap: var(--space-4); }
+.heroDefn {
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--line);
+  max-width: 54ch;
+  font-size: var(--small);
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.heroVisual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 360px;
+}
+.heroBottle {
+  position: relative;
+  z-index: 2;
+  width: clamp(220px, 60%, 360px);
+  height: auto;
+  animation: floatBottle 6s ease-in-out infinite;
+}
+.heroLiposome {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  z-index: 1;
+  transform: scale(1.25);
+}
+@keyframes floatBottle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* ============ Liposome ============ */
+.liposome {
+  position: relative;
+  width: clamp(240px, 34vw, 380px);
+  aspect-ratio: 1;
+}
+.liposomeSphere {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255,255,255,0.9) 0%, rgba(244,224,181,0.5) 22%, rgba(200,136,31,0.10) 55%, rgba(54,74,54,0.06) 100%);
+  box-shadow:
+    inset 0 0 60px rgba(255,255,255,0.55),
+    inset -20px -24px 60px rgba(142,95,18,0.12);
+  border: 1px solid rgba(255,255,255,0.5);
+}
+.liposomePayload {
+  position: absolute;
+  inset: 12%;
+  width: 76%;
+  height: 76%;
+  z-index: 2;
+  animation: payloadDrift 9s ease-in-out infinite;
+}
+.liposomeGlow {
+  position: absolute;
+  inset: -18%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244,224,181,0.45) 0%, transparent 62%);
+  z-index: 0;
+  filter: blur(8px);
+}
+.molD3 { animation: molFloatA 7s ease-in-out infinite; transform-origin: center; }
+.molK2 { animation: molFloatB 8s ease-in-out infinite; transform-origin: center; }
+@keyframes payloadDrift { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes molFloatA { 0%,100% { transform: translate(0,0); } 50% { transform: translate(2px,-4px); } }
+@keyframes molFloatB { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-3px,3px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .heroBottle, .liposomePayload, .molD3, .molK2 { animation: none; }
+}
+
+/* ============ Section helpers ============ */
+.sectionH2 { margin-top: var(--space-4); max-width: 18ch; }
+.lede { margin-top: var(--space-6); max-width: 56ch; }
+
+/* Mechanism */
+.mechGrid { margin-top: var(--space-8); display: grid; gap: var(--space-8); align-items: center; }
+@media (min-width: 900px) { .mechGrid { grid-template-columns: 1.2fr 0.8fr; } }
+.mechCopy p + p { margin-top: var(--space-5); }
+.pullQuote {
+  margin-top: var(--space-7);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--display-m);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.pullQuote sup { font-size: 0.5em; color: var(--honey-deep); }
+.mechVisual { display: grid; place-items: center; }
+
+/* Features */
+.featGrid { margin-top: var(--space-8); display: grid; gap: var(--space-7); }
+@media (min-width: 768px) { .featGrid { grid-template-columns: repeat(3, 1fr); } }
+.feat { padding-top: var(--space-5); border-top: 1px solid var(--line); }
+.featNum { color: var(--honey-deep); font-size: var(--small); }
+.feat h3 { margin-top: var(--space-3); margin-bottom: var(--space-3); }
+.feat p { color: var(--ink-muted); }
+
+/* Ingredients */
+.ingredients { margin-top: var(--space-8); border-top: 1px solid var(--line); }
+.ingredientRow {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-5) 0;
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 768px) { .ingredientRow { grid-template-columns: 1fr 1.4fr; gap: var(--space-6); } }
+.ingredientRow dt { font-size: var(--small); color: var(--ink); }
+.ingredientRow dd { color: var(--ink-muted); }
+.freeFrom {
+  margin-top: var(--space-7);
+  font-family: var(--font-display);
+  font-size: var(--display-m);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  max-width: 18ch;
+}
+
+/* Testimonials */
+.testimonials { margin-top: var(--space-8); display: grid; gap: var(--space-7); }
+@media (min-width: 768px) { .testimonials { grid-template-columns: repeat(3, 1fr); } }
+.testimonial blockquote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--body-l);
+  line-height: 1.4;
+}
+.testimonial cite {
+  display: block;
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+  font-style: normal;
+  font-weight: 500;
+  font-size: var(--small);
+  color: var(--ink-muted);
+}
+.rating { margin-top: var(--space-8); font-size: var(--body-l); color: var(--ink-muted); }
+.rating span { color: var(--honey-deep); }
+
+/* Final CTA */
+.finalCta { text-align: center; }
+.finalH2 { margin: var(--space-4) auto var(--space-7); max-width: 16ch; }
+.finalNote { margin-top: var(--space-5); font-size: var(--small); color: var(--ink-soft); }
+
+.refs {
+  padding-block: var(--space-7);
+  font-size: var(--xs);
+  line-height: 1.6;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--line);
+}
+.refs sup { color: var(--honey-deep); }
+
+/* ============ Footer ============ */
+.footer { background: var(--ink); color: var(--paper); margin-top: var(--space-9); }
+.footerInner {
+  display: grid;
+  gap: var(--space-7);
+  padding-block: var(--space-9) var(--space-7);
+}
+@media (min-width: 768px) {
+  .footerInner { grid-template-columns: 1.4fr 1fr 1fr 1fr 1.2fr; gap: var(--space-6); }
+}
+.footerLogo { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: -0.02em; }
+.footerTag { margin-top: var(--space-3); color: color-mix(in srgb, var(--paper) 70%, transparent); font-size: var(--small); max-width: 26ch; }
+.footerCert { margin-top: var(--space-4); font-size: var(--xs); color: var(--honey-glow); }
+.footerCol { display: flex; flex-direction: column; gap: var(--space-3); font-size: var(--small); }
+.footerCol a { color: color-mix(in srgb, var(--paper) 78%, transparent); }
+.footerCol a:hover { color: var(--paper); }
+.footerHead { font-size: var(--xs); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: var(--space-2); }
+.footerNews { display: flex; flex-direction: column; gap: var(--space-3); }
+.newsForm { display: flex; border-bottom: 1px solid color-mix(in srgb, var(--paper) 40%, transparent); }
+.newsForm input { flex: 1; background: transparent; border: none; padding: var(--space-3) 0; color: var(--paper); outline: none; }
+.newsForm input::placeholder { color: color-mix(in srgb, var(--paper) 50%, transparent); }
+.newsBtn { color: var(--honey-glow); font-size: 1.25rem; padding-left: var(--space-3); }
+.footerBase {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  justify-content: space-between;
+  padding-block: var(--space-6);
+  border-top: 1px solid color-mix(in srgb, var(--paper) 18%, transparent);
+  font-size: var(--xs);
+  color: color-mix(in srgb, var(--paper) 60%, transparent);
+}
+.footerLinks { display: flex; gap: var(--space-5); }
+.footerLinks a:hover { color: var(--paper); }
